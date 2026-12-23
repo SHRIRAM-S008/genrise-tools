@@ -3459,6 +3459,67 @@ export const toolSeoOverrides: Record<string, ToolSeoOverride> = {
       },
     ],
   },
+  "sign-pdf": {
+    title: "Sign PDF Free — Fill & Sign Without Uploading Your Document",
+    description:
+      "Free PDF signing tool — draw or upload your signature, place it on any page, and download the signed PDF. No account, no watermark, no upload: signing happens entirely in your browser.",
+    keywords: [
+      "sign pdf",
+      "sign pdf free",
+      "sign pdf online",
+      "fill and sign pdf",
+      "sign pdf without uploading",
+      "pdf signature",
+      "electronic signature pdf",
+      "draw signature on pdf",
+      "sign pdf no sign up",
+      "sign document online free",
+      "add signature to pdf",
+      "sign pdf offline",
+      "private pdf signer",
+      "esign pdf free",
+      "sign contract pdf",
+    ],
+    about:
+      "The GenRise Sign PDF tool lets you sign a PDF without handing the document to anyone. Draw your signature on the built-in pad or upload an image of it, click to drop it onto any page, drag it into position, resize it, then download the finished file. Because everything runs in your browser, the document — which is often a contract, offer letter, or consent form — is never uploaded to a server, stored, or seen by anyone else. There is no account wall, no per-document limit, and no watermark stamped on the output. It works on any modern browser, including on your phone, and once the page has loaded it keeps working even if your connection drops.",
+    features: [
+      "Draw your signature with mouse, trackpad, or finger — or upload an image of it",
+      "Click to place, drag to move, slider to resize — on as many pages as you need",
+      "Document never leaves your device — signing runs locally in your browser",
+      "No account, no watermark, no per-document limits, no expiry on the signed file",
+      "Works on desktop and mobile browsers, and keeps working offline once loaded",
+      "Page previews render locally so you can see exactly where the signature lands",
+    ],
+    useCases: [
+      "Signing an offer letter, contract, or NDA without emailing it to a third party first",
+      "Filling consent forms, rental agreements, and school or exam paperwork",
+      "Signing documents on your phone when you don't have a printer or scanner",
+      "Adding the same signature to several pages of one document",
+      "Handling sensitive documents — legal, medical, financial — you don't want on someone else's server",
+    ],
+    faqs: [
+      {
+        question: "Is an electronic signature on a PDF legally valid?",
+        answer:
+          "In most countries yes — e-signatures are legally recognised for everyday documents like contracts, consent forms, and offer letters under laws such as the ESIGN Act (US), eIDAS (EU), and the IT Act (India). Some document types (wills, property deeds, court filings) may still require wet ink or notarisation, so check the requirements for your specific document.",
+      },
+      {
+        question: "Does my PDF get uploaded anywhere?",
+        answer:
+          "No. The signing happens entirely in your browser using pdf-lib — the file is opened, modified, and saved on your own device. You can disconnect from the internet after the page loads and it will still work.",
+      },
+      {
+        question: "Can I sign more than one page?",
+        answer:
+          "Yes — after creating your signature you can drop it onto as many pages as you like, and each placement can be moved and resized independently.",
+      },
+      {
+        question: "Will it add a watermark or ask me to sign up?",
+        answer:
+          "No watermark, no account, no email gate. The signed PDF downloads directly, exactly as you placed it.",
+      },
+    ],
+  },
 };
 
 export function getToolSeoOverride(slug: string): ToolSeoOverride | undefined {
