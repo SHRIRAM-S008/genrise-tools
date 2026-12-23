@@ -7,6 +7,7 @@ import {
   IdCard,
   Printer,
   PenTool,
+  PenLine,
   ShieldCheck,
   FileImage,
   Combine,
@@ -207,6 +208,15 @@ export const tools: ToolMeta[] = [
     category: "PDFs",
     popular: true,
     kits: ["pdfkit", "careerkit", "studentkit"],
+  },
+  {
+    slug: "sign-pdf",
+    title: "Sign PDF",
+    description: "Draw or upload your signature and place it on any page — no upload needed.",
+    icon: PenLine,
+    category: "PDFs",
+    popular: true,
+    kits: ["pdfkit", "privacykit", "careerkit"],
   },
   {
     slug: "compress-pdf",

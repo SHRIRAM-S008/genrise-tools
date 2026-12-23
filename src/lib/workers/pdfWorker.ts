@@ -203,6 +203,42 @@ async function opCompressPdf(file: File, options: CompressPdfOptions) {
   };
 }
 
+// ---- sign pdf ----
+interface SignaturePlacement {
+  pageIndex: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+async function opSignPdf(file: File, signature: Blob, placements: SignaturePlacement[]) {
+  const bytes = await file.arrayBuffer();
+  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const image = await doc.embedPng(await signature.arrayBuffer());
+  const pages = doc.getPages();
+
+  for (const p of placements) {
+    const page = pages[p.pageIndex];
+    if (!page) continue;
+    const { width: pw, height: ph } = page.getSize();
+    const w = p.width * pw;
+    const h = p.height * ph;
+    page.drawImage(image, {
+      x: p.x * pw,
+      y: ph - p.y * ph - h, // top-left anchored placements → bottom-left PDF origin
+      width: w,
+      height: h,
+    });
+  }
+
+  const pdfBytes = await doc.save();
+  return {
+    blob: toBlob(pdfBytes),
+    filename: file.name.replace(/\.pdf$/i, "-signed.pdf"),
+  };
+}
+
 interface IncomingMessage {
   id: number;
   op: string;
@@ -232,6 +268,11 @@ ctx.onmessage = async (event: MessageEvent<IncomingMessage>) => {
       case "compressPdf": {
         const p = payload as unknown as { file: File; options: CompressPdfOptions };
         result = await opCompressPdf(p.file, p.options);
+        break;
+      }
+      case "signPdf": {
+        const p = payload as unknown as { file: File; signature: Blob; placements: SignaturePlacement[] };
+        result = await opSignPdf(p.file, p.signature, p.placements);
         break;
       }
       default:
